@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Abusha Estate — residential plots and property assistance in Jaunpur, Uttar Pradesh.">
+  <title>Abusha Estate | Your Property, Our Priority</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f7f6f2;--white:#fff;--ink:#1d211d;--muted:#747970;--line:#e8e8e1;--green:#263b32;--green2:#344d40;--accent:#c7a875;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope',Arial,sans-serif;--width:1160px}
+    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65}a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--width),90%);margin:auto}.header{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(29,33,29,.08)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+    .brand-symbol{width:38px;height:38px;border:1px solid var(--green);display:grid;place-items:center;color:var(--green);font:600 21px Georgia,serif}
+    .brand-name{font:800 17px/1 var(--display);letter-spacing:.12em;color:var(--green)}.brand-name small{display:block;font:600 9px var(--sans);letter-spacing:.34em;margin-top:6px;color:#858a80}
+    .nav-links{display:flex;align-items:center;gap:24px}.nav-links a{font-size:12px;color:#555c54;transition:color .2s}.nav-links a:hover{color:var(--accent)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;background:var(--green);color:white;border:1px solid var(--green);font-size:12px;font-weight:700;letter-spacing:.02em;transition:.2s;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:var(--green2);transform:translateY(-2px)}.menu{display:none;background:none;border:1px solid var(--line);padding:8px 11px;font-size:20px;color:var(--green)}
+    .hero{min-height:610px;display:flex;align-items:center;position:relative;overflow:hidden;background:#25372e}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,27,21,.88) 0%,rgba(15,27,21,.62) 52%,rgba(15,27,21,.2) 100%),url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1900&q=85") center/cover}
+    .hero-inner{position:relative;color:white;padding:100px 0 110px;max-width:680px}.kicker,.section-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+    h1{font:500 clamp(46px,7vw,78px)/1.04 var(--display);letter-spacing:-.06em;margin:22px 0}h1 span{color:#d9c29e}
+    .hero-copy{max-width:490px;color:rgba(255,255,255,.82);font-size:15px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn-light{background:var(--paper);color:var(--green);border-color:var(--paper)}.btn-light:hover{background:#e9e6dd}
+    .btn-outline{background:transparent;color:var(--green)}.btn-outline:hover{background:var(--green);color:white}
+    .hero .btn-outline{color:white;border-color:#ffffff88}.hero .btn-outline:hover{background:#ffffff18}
+    .hero-caption{position:absolute;right:5%;bottom:30px;color:#fff;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+    .intro{padding:68px 0 62px;display:grid;grid-template-columns:1fr 1.2fr;gap:55px;align-items:start}
+    .intro h2,.section-head h2,.about-copy h2,.contact h2{font:500 clamp(31px,4vw,46px)/1.12 var(--display);letter-spacing:-.045em;margin-top:12px}
+    .intro p,.section-head p{color:var(--muted);font-size:14px;max-width:560px}.section{padding:76px 0}.properties{background:#fff}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:32px}.section-head p{max-width:410px}
+    .property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.property-card{background:var(--paper);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+    .property-card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #19231b12}.property-image{height:215px;overflow:hidden;position:relative;background:#e8e6dd}
+    .property-image img{height:100%;width:100%;object-fit:cover;display:block}.tag{position:absolute;left:15px;top:15px;background:#f7f6f2ed;padding:7px 10px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+    .property-content{padding:21px}.location{font-size:10px;color:#8a795d;letter-spacing:.08em;text-transform:uppercase}
+    .property-content h3{font:600 21px/1.25 var(--display);margin:9px 0}.property-content p{font-size:12px;color:var(--muted);min-height:48px}
+    .property-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:11px;color:#777e75}
+    .text-link{color:var(--green);font-weight:700}.empty{grid-column:1/-1;padding:30px;text-align:center;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:13px}
+    .about{background:var(--paper)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+    .about-image{height:390px;position:relative;background:linear-gradient(145deg,#d9ded5,#aebcaf);display:grid;place-items:center;color:var(--green);font:italic 32px Georgia,serif;text-align:center;padding:25px}
+    .about-image:before{content:"";position:absolute;inset:18px;border:1px solid #263b3255}.about-image span{position:relative}
+    .about-copy p{color:var(--muted);font-size:14px;margin-top:17px;max-width:510px}.values{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:27px}
+    .value{border-top:1px solid #dcded5;padding-top:12px}.value strong{display:block;font:600 16px var(--display);color:var(--green)}.value span{font-size:11px;color:var(--muted)}
+    .services{background:var(--green);color:white}.services .section-label{color:#d9c29e}.services .section-head p{color:#ffffffa8}
+    .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff2b;border:1px solid #ffffff2b}
+    .service{padding:29px;background:var(--green)}.service-num{font:italic 23px Georgia,serif;color:#d9c29e}.service h3{font:600 19px var(--display);margin:14px 0 7px}.service p{font-size:12px;color:#ffffffad;max-width:470px}
+    .service .service-link{display:inline-block;margin-top:17px;color:#e2cfaa;font-size:12px;font-weight:700}
+    .cta{padding:65px 0;background:#eeece5}.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .cta h2{font:500 clamp(29px,4vw,43px)/1.12 var(--display);letter-spacing:-.05em;max-width:610px}.cta p{font-size:13px;color:var(--muted);margin-top:9px}
+    .contact{background:#fff;text-align:center}.contact h2{margin:12px 0}.contact>div>p{max-width:510px;margin:0 auto;color:var(--muted);font-size:14px}
+    .contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}.contact-info{margin-top:24px;color:#737a71;font-size:12px;line-height:2}
+    footer{background:#1c2c24;color:#fff;padding:40px 0 18px}.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;padding-bottom:32px}
+    footer .brand-name{color:white}footer .brand-name small{color:#b9c0b8}.footer-about{max-width:280px;color:#ffffff99;font-size:12px;margin-top:15px}
+    footer h4{font:600 14px var(--display);margin-bottom:12px}.footer-links{display:grid;gap:8px;color:#ffffffa8;font-size:12px}
+    .footer-bottom{border-top:1px solid #ffffff24;padding-top:16px;display:flex;justify-content:space-between;gap:15px;color:#ffffff78;font-size:10px}
+    .whatsapp{position:fixed;right:18px;bottom:18px;z-index:15;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#263b32;color:white;font-weight:700;box-shadow:0 8px 24px #0003}
+    @media(max-width:900px){.nav-links{gap:14px}.nav-links a{font-size:11px}.nav-cta{padding:10px 12px}.property-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:680px){.nav{height:70px}.menu{display:block}.nav-cta{display:none}
+      .nav-links{display:none;position:absolute;top:70px;left:5%;right:5%;padding:10px 17px;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 25px #00000010;flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}.nav-links a{padding:11px 4px;border-bottom:1px solid var(--line);font-size:13px}
+      .hero{min-height:590px}.hero-inner{padding:85px 0 105px}.hero-copy{font-size:13px}.hero-caption{font-size:8px;bottom:19px}
+      .intro{grid-template-columns:1fr;gap:16px;padding:52px 0}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}
+      .property-grid,.service-grid{grid-template-columns:1fr}.property-image{height:225px}.about-grid{grid-template-columns:1fr;gap:30px}.about-image{height:270px}
+      .values{gap:15px}.service{padding:24px}.cta-inner{display:block}.cta .btn{margin-top:20px}
+      .footer-top{grid-template-columns:1fr 1fr;gap:25px}.footer-top>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column;text-align:center}
+    }
+    @media(max-width:380px){.footer-top{grid-template-columns:1fr}.footer-top>div:first-child{grid-column:auto}.brand-name{font-size:15px}}
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Abusha Estate home"><span class="brand-symbol">A</span><span class="brand-name">ABUSHA<small>ESTATE</small></span></a>
+    <button class="menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#buy">Buy</a><a href="#sell">Sell</a><a href="#properties">Properties</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/918808893902?text=Hello%20Abusha%20Estate%2C%20I%20want%20to%20enquire%20about%20a%20property." target="_blank" rel="noopener">Enquire Now ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap"><div class="hero-inner">
+      <div class="kicker">Real estate · Investment · Trust</div>
+      <h1>Your property journey.<br><span>Starts here.</span></h1>
+      <p class="hero-copy">Looking to buy or sell property in Jaunpur? Abusha Estate helps you explore opportunities with clear information, personal support and a straightforward experience.</p>
+      <div class="hero-actions"><a class="btn btn-light" href="#properties">Explore Properties ↗</a><a class="btn btn-outline" href="#sell">Sell Your Property</a></div>
+    </div></div>
+    <div class="hero-caption">Your Property, Our Priority — Abusha Estate</div>
+  </section>
+
+  <section class="wrap intro">
+    <div><div class="section-label">A better property experience</div><h2>Find the right place. Make your next move.</h2></div>
+    <p>Whether you are searching for a plot or looking to sell land, our team is here to help you take the next step with confidence. Our current focus is Jaunpur, Uttar Pradesh.</p>
+  </section>
+
+  <section class="section properties" id="properties">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-label">Explore opportunities</div><h2>Available properties</h2></div><p>Browse our current property listings. Contact us for pricing, availability, exact location and site-visit details.</p></div>
+      <div class="property-grid" id="listings">
+        <article class="property-card">
+          <div class="property-image"><img src="assets/guraini-plot.svg" alt="Guraini residential plot" onerror="this.style.display='none'"><span class="tag">Featured plot</span></div>
+          <div class="property-content"><div class="location">GURAINI · BISWA ROAD</div><h3>Premium Residential Plot</h3><p>Behind Guraini Madrasa. Contact our team for plot size, price and site-visit details.</p><div class="property-bottom"><span>Enquire for price</span><a class="text-link" href="https://wa.me/918808893902?text=I%20am%20interested%20in%20the%20Guraini%20plot." target="_blank" rel="noopener">Enquire ↗</a></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="buy">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-label">For property buyers</div><h2>Find a property to call your own.</h2></div><p>Tell us what you are looking for and we will help you explore suitable property opportunities in Jaunpur.</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="service-num">01</div><h3>Explore available plots</h3><p>Review current listings and ask our team for price, area, location and availability details.</p><a class="service-link" href="#properties">View properties ↗</a></article>
+        <article class="service"><div class="service-num">02</div><h3>Arrange a site visit</h3><p>Connect with us to discuss a property and arrange a visit before making your decision.</p><a class="service-link" href="https://wa.me/918808893902?text=Hello%20Abusha%20Estate%2C%20I%20would%20like%20to%20arrange%20a%20property%20visit." target="_blank" rel="noopener">Plan a visit ↗</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="sell">
+    <div class="wrap about-grid">
+      <div class="about-image"><span>Thinking of<br>selling your property?</span></div>
+      <div class="about-copy">
+        <div class="section-label">For property owners</div><h2>Ready to sell? Let's talk.</h2>
+        <p>Have land or a residential plot in Jaunpur that you would like to sell? Share the basic details with Abusha Estate. Our team will get in touch to understand your property and discuss the next steps.</p>
+        <div class="values"><div class="value"><strong>Share details</strong><span>Location, area and photos</span></div><div class="value"><strong>Connect with us</strong><span>Discuss your property</span></div></div>
+        <a class="btn" style="margin-top:25px" href="https://wa.me/918808893902?text=Hello%20Abusha%20Estate%2C%20I%20want%20to%20sell%20my%20property.%20Please%20contact%20me." target="_blank" rel="noopener">List your property ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about" style="background:#fff">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <div class="section-label">About Abusha Estate</div><h2>Real estate, with clarity.</h2>
+        <p>At Abusha Estate, we help people explore residential plot opportunities and connect property owners with interested buyers in Jaunpur. We believe every property decision should begin with clear information and honest communication.</p>
+        <p>From your first enquiry to arranging a property visit, our aim is to make the process simple and straightforward.</p>
+      </div>
+      <div class="about-image" style="background:linear-gradient(145deg,#dfe3db,#c4cec2)"><span>Local knowledge.<br>Personal support.</span></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="section-label">We’re here to help</div><h2>Let's talk real estate.</h2>
+      <p>Whether you want to buy a plot, sell your property or simply ask a question, get in touch with the Abusha Estate team.</p>
+      <div class="contact-actions"><a class="btn" href="https://wa.me/918808893902?text=Hello%20Abusha%20Estate%2C%20I%20want%20to%20discuss%20a%20property." target="_blank" rel="noopener">WhatsApp us ↗</a><a class="btn btn-outline" href="tel:+918858424576">Call us</a></div>
+      <div class="contact-info">8808893902 · 8858424576<br>Jaunpur, Uttar Pradesh, India</div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="footer-top">
+    <div><a class="brand" href="#home"><span class="brand-symbol" style="border-color:#c7a875;color:#d9c29e">A</span><span class="brand-name">ABUSHA<small>ESTATE</small></span></a><p class="footer-about">Your Property, Our Priority. Helping you buy and sell property in Jaunpur.</p></div>
+    <div><h4>Quick links</h4><div class="footer-links"><a href="#home">Home</a><a href="#buy">Buy Property</a><a href="#sell">Sell Property</a><a href="#properties">Properties</a></div></div>
+    <div><h4>Get in touch</h4><div class="footer-links"><a href="#about">About us</a><a href="#contact">Contact us</a><a href="tel:+918858424576">8858424576</a><a href="tel:+918808893902">8808893902</a></div></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> Abusha Estate. All rights reserved.</span><span>Jaunpur, Uttar Pradesh</span></div>
+</div></footer>
+<a class="whatsapp" href="https://wa.me/918808893902" target="_blank" rel="noopener" aria-label="Chat with Abusha Estate on WhatsApp">
+  <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.35 28.8l6.58-1.72A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-2 0-3.95-.54-5.65-1.56l-.4-.24-3.9 1.02 1.04-3.8-.26-.4a10.4 10.4 0 1 1 9.17 4.98Zm5.72-7.8c-.31-.16-1.84-.91-2.12-1.02-.28-.1-.49-.16-.69.16-.2.31-.8 1.02-.98 1.23-.18.2-.36.23-.67.08-.31-.16-1.31-.49-2.5-1.55-.92-.82-1.54-1.84-1.72-2.15-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.55-.08-.15-.7-1.68-.96-2.3-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.56s1.1 2.97 1.25 3.18c.16.2 2.17 3.32 5.26 4.66.74.32 1.32.51 1.77.65.74.23 1.42.2 1.95.12.6-.09 1.84-.75 2.1-1.48.26-.72.26-1.33.18-1.47-.08-.13-.28-.2-.59-.36Z"/></svg>
+</a>
+<script>
+  const menuToggle=document.getElementById('menuToggle');
+  const navLinks=document.getElementById('navLinks');
+  menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
