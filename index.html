@@ -286,8 +286,8 @@ body.ae-navigating:after{content:"";position:fixed;inset:0;z-index:99998;backgro
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Destination section entrance: replay on every in-page navigation */
-@keyframes ae-section-arrive{0%{opacity:0;transform:translate3d(0,30px,0) scale(.985);filter:blur(6px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
-@keyframes ae-item-arrive{0%{opacity:0;transform:translate3d(0,22px,0) scale(.985);filter:blur(4px)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+@keyframes ae-section-arrive{0%{opacity:0;transform:translate3d(0,30px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ae-item-arrive{0%{opacity:0;transform:translate3d(0,22px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 section.ae-arrival>.wrap{animation:ae-section-arrive .9s cubic-bezier(.18,.72,.22,1) both}
 section.ae-arrival .section-heading>div,
 section.ae-arrival .section-heading>p{animation:ae-item-arrive .75s cubic-bezier(.18,.72,.22,1) both}
@@ -398,15 +398,15 @@ section.ae-arrival .property-card:nth-child(6){animation-delay:390ms}
 
 
 <style id="abusha-scroll-responsive-effects">
-/* True scroll-linked motion: opacity, lift, scale and blur follow scroll progress */
+/* True scroll-linked motion: opacity, lift and scale follow scroll progress — no blur */
 .motion-ready .reveal{
-  opacity:var(--ae-scroll-opacity,0)!important;
+  opacity:var(--ae-scroll-opacity,1)!important;
   transform:translate3d(0,var(--ae-scroll-y,28px),0) scale(var(--ae-scroll-scale,.975))!important;
-  filter:blur(var(--ae-scroll-blur,4px))!important;
-  transition:opacity .08s linear,transform .08s linear,filter .08s linear;
-  will-change:opacity,transform,filter;
+  filter:none!important;
+  transition:opacity .08s linear,transform .08s linear;
+  will-change:opacity,transform;
 }
-.motion-ready .reveal.is-visible{will-change:opacity,transform,filter}
+.motion-ready .reveal.is-visible{will-change:opacity,transform}
 .motion-ready .property-card .property-image img{
   transform:scale(var(--ae-image-scale,1.045));
   filter:brightness(var(--ae-image-brightness,.82));
@@ -452,7 +452,6 @@ section.ae-arrival .property-card:nth-child(6){animation-delay:390ms}
       el.style.setProperty('--ae-scroll-opacity',String(.06+eased*.94));
       el.style.setProperty('--ae-scroll-y',(26*(1-eased)).toFixed(1)+'px');
       el.style.setProperty('--ae-scroll-scale',(0.972+eased*.028).toFixed(3));
-      el.style.setProperty('--ae-scroll-blur',((1-eased)*4).toFixed(2)+'px');
       if(el.classList.contains('property-card')){
         el.style.setProperty('--ae-image-scale',(1.045-.045*eased).toFixed(3));
         el.style.setProperty('--ae-image-brightness',(0.82+.18*eased).toFixed(3));
