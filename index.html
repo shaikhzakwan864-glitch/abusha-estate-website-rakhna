@@ -137,7 +137,7 @@ body:has(#leadership:target) footer{display:none!important}
 .ae-phone-top{height:47px;display:flex;align-items:center;justify-content:space-between;padding:12px 13px 0;font-size:10px;color:#222}
 .ae-phone-top strong{font-size:11px}
 .ae-video-frame{position:relative;width:100%;aspect-ratio:9/16;background:#101010;overflow:hidden}
-.ae-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
+.ae-video-frame iframe,.ae-video-frame .ae-local-video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;object-fit:contain}
 .ae-video-fallback{position:absolute;left:10px;right:10px;bottom:12px;padding:10px;background:#ffffffed;color:#173c30;text-align:center;font-size:11px;font-weight:800;border-radius:5px}
 .ae-phone-caption{display:flex;flex-direction:column;gap:3px;padding:12px 13px;color:#202820;font-size:10px}
 .ae-phone-caption span{font-size:9px;color:#65756b}
@@ -264,14 +264,16 @@ html,body{background:#f7f8f5;color:#1c2923}body{background:#f7f8f5;color:#1c2923
         <div class="ae-phone-screen">
           <div class="ae-phone-top"><span>●</span><strong>abusha_estate</strong><span>•••</span></div>
           <div class="ae-video-frame">
-            <iframe
-              src="https://www.instagram.com/share/BAYOBmYqRd/embed"
-              title="AbuSha Estates Instagram video"
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              allowfullscreen
-              referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            <a class="ae-video-fallback" href="https://www.instagram.com/share/BAYOBmYqRd" target="_blank" rel="noopener noreferrer">Open the video on Instagram ↗</a>
+            <video
+              class="ae-local-video"
+              src="assets/abusha-estates-intro.mp4"
+              title="AbuSha Estates introduction video"
+              controls
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"></video>
           </div>
           <div class="ae-phone-caption"><strong>ABUSHA ESTATES</strong><span>Property. People. Possibilities.</span></div>
         </div>
