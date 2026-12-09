@@ -175,12 +175,66 @@ html,body{background:#f7f8f5;color:#1c2923}body{background:#f7f8f5;color:#1c2923
 @media(max-width:680px){.ae-leader{align-items:flex-start;gap:14px;padding:14px}.ae-leader-photo{width:112px;height:145px;flex-basis:112px;object-position:center 25%}.ae-profile-facts{grid-template-columns:1fr}.ae-profile-panel{padding:26px 20px}}
 </style>
 
+
+<style id="ae-compact-homepage-refinement">
+/* Compact homepage layout — preserves the existing green, ivory and champagne theme. */
+:root { --width: 1240px; }
+.section { padding: 58px 0; }
+.intro { padding: 54px 0; gap: 38px; }
+.section-heading, .section-head { margin-bottom: 26px; }
+.hero { min-height: 590px; }
+.hero-inner { padding: 88px 0; }
+.property-image { height: 225px; }
+.featured-cover { height: 235px; }
+.ae-feature, .ae-service-grid article { min-height: 0; padding: 22px 20px; }
+.ae-feature h3, .ae-service-grid h3 { margin: 10px 0 6px; }
+.ae-steps { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+.ae-steps>div { padding: 17px 14px; }
+.ae-steps h3 { margin: 9px 0 5px; }
+.ae-leader { padding: 18px; gap: 18px; }
+.ae-leader-photo { width: 140px; height: 170px; flex-basis: 140px; }
+.ae-form-layout { gap: 38px; }
+.ae-form { padding: 22px; }
+.ae-review-placeholder { padding: 28px; }
+.ae-faq-list details { padding: 15px 4px; }
+.ae-legal .section-heading { margin-bottom: 18px; }
+.contact { padding: 66px 0; }
+footer { padding: 38px 0 18px; }
+
+/* These two sections repeated information already available in Buy and Sell enquiry. */
+#sell, #our-services { display: none !important; }
+
+@media(max-width:900px) {
+  .section { padding: 48px 0; }
+  .intro { padding: 44px 0; }
+  .ae-steps { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media(max-width:680px) {
+  .section { padding: 42px 0; }
+  .intro { padding: 40px 0; }
+  .hero { min-height: 540px; }
+  .hero-inner { padding: 76px 0 90px; }
+  .section-heading { margin-bottom: 22px; }
+  .property-image { height: 215px; }
+  .featured-cover { height: 225px; }
+  .ae-feature, .ae-service-grid article { padding: 20px; }
+  .ae-steps { grid-template-columns: 1fr 1fr; }
+  .ae-leader { padding: 13px; }
+  .ae-leader-photo { width: 105px; height: 135px; flex-basis: 105px; }
+  .ae-form { padding: 18px; }
+  .contact { padding: 52px 0; }
+}
+@media(max-width:380px) {
+  .ae-steps { grid-template-columns: 1fr; }
+}
+</style>
+
 </head>
 <body>
 <header class="header"><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">A</span><span class="brand-name">ABUSHA<small>ESTATE</small></span></a>
 <button class="menu" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#buy">Buy</a><a href="#property-enquiry">Sell</a><a href="#properties">Properties</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#properties">Properties</a><a href="#buy">Buy</a><a href="#property-enquiry">Sell</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <a class="nav-cta" href="https://wa.me/918808893902?text=Hello%20Abusha%20Estate%2C%20I%20want%20to%20enquire%20about%20a%20property." target="_blank" rel="noopener">Enquire with us ↗</a>
 </div></header>
 <main>
@@ -571,7 +625,7 @@ section.ae-arrival .property-card:nth-child(6){animation-delay:390ms}
  // Add map and site-visit actions to the existing Ghuraini project detail view.
  const projectDetails=document.querySelector('#ghurainiProjectModal .project-details');if(projectDetails&&!projectDetails.querySelector('.ae-project-map')){const actions=document.createElement('div');actions.className='ae-project-map';actions.style.cssText='display:flex;flex-wrap:wrap;gap:12px;margin-top:20px';actions.innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ghuraini%2C+Biswa+Road%2C+Jaunpur%2C+Uttar+Pradesh%2C+India">Open location map ↗</a><a class="project-wa" target="_blank" rel="noopener" href="https://wa.me/918808893902?text=Hello%20Abusha%20Estate%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20for%20the%20Ghuraini%20Biswa%20Road%20plots.">Request a site visit ↗</a>';projectDetails.appendChild(actions);}
  // Keep navigation links useful for the added sections.
- const nav=document.getElementById('navLinks');if(nav&&!nav.querySelector('[href="#why-us"]')){[['Why Us','#why-us'],['Services','#our-services'],['Team','#leadership'],['FAQ','#faq']].forEach(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;nav.appendChild(a);});}
+ /* Main navigation intentionally stays concise; all other sections remain accessible by scrolling. */
 })();
 </script>
 
