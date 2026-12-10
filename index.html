@@ -368,6 +368,17 @@ html,body{background:#f7f8f5;color:#1c2923}body{background:#f7f8f5;color:#1c2923
 }
 </style>
 
+
+<style id="ae-video-autoplay-sound-controls">
+/* Video-only enhancement: all existing page styles and motion remain untouched. */
+.ae-video-frame .ae-local-video{display:block;object-fit:cover}
+.ae-video-sound-toggle{position:absolute;z-index:5;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #d8c89c;border-radius:999px;background:rgba(23,60,48,.94);color:#f8f4e9;font:700 11px/1 var(--sans);box-shadow:0 4px 16px #0005;cursor:pointer;touch-action:manipulation}
+.ae-video-sound-toggle:focus-visible{outline:2px solid #d8c89c;outline-offset:3px}
+.ae-video-sound-icon{font-size:14px;line-height:1}
+.ae-video-load-message{position:absolute;z-index:4;left:10px;right:10px;top:50%;transform:translateY(-50%);padding:12px;background:#fff;color:#173c30;text-align:center;font:600 11px/1.5 var(--sans);border-radius:7px}
+.ae-video-load-message[hidden]{display:none}
+</style>
+
 </head>
 <body>
 <header class="header"><div class="wrap nav">
@@ -439,14 +450,20 @@ html,body{background:#f7f8f5;color:#1c2923}body{background:#f7f8f5;color:#1c2923
           <div class="ae-video-frame">
             <video
               class="ae-local-video"
+              id="aeIntroVideo"
               src="assets/abusha-estates-intro.mp4"
               title="AbuSha Estates introduction video"
-              controls
               autoplay
               muted
               loop
               playsinline
-              preload="metadata"></video>
+              webkit-playsinline
+              preload="auto"></video>
+            <button class="ae-video-sound-toggle" id="aeVideoSoundToggle" type="button" aria-label="Turn video sound on" aria-pressed="false">
+              <span class="ae-video-sound-icon" aria-hidden="true">🔇</span>
+              <span class="ae-video-sound-label">Sound on</span>
+            </button>
+            <div class="ae-video-load-message" id="aeVideoLoadMessage" role="status" hidden>Video file not found. Please upload <strong>assets/abusha-estates-intro.mp4</strong>.</div>
           </div>
           <div class="ae-phone-caption"><strong>ABUSHA ESTATES</strong><span>Property. People. Possibilities.</span></div>
         </div>
@@ -824,6 +841,78 @@ section.ae-arrival .property-card:nth-child(6){animation-delay:390ms}
  const projectDetails=document.querySelector('#ghurainiProjectModal .project-details');if(projectDetails&&!projectDetails.querySelector('.ae-project-map')){const actions=document.createElement('div');actions.className='ae-project-map';actions.style.cssText='display:flex;flex-wrap:wrap;gap:12px;margin-top:20px';actions.innerHTML='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ghuraini%2C+Biswa+Road%2C+Jaunpur%2C+Uttar+Pradesh%2C+India">Open location map ↗</a><a class="project-wa" target="_blank" rel="noopener" href="https://wa.me/918808893902?text=Hello%20Abusha%20Estate%2C%20I%20would%20like%20to%20arrange%20a%20site%20visit%20for%20the%20Ghuraini%20Biswa%20Road%20plots.">Request a site visit ↗</a>';projectDetails.appendChild(actions);}
  // Keep navigation links useful for the added sections.
  const nav=document.getElementById('navLinks');if(nav&&!nav.querySelector('[href="#why-us"]')){[['Why Us','#why-us'],['Services','#our-services'],['Team','#leadership'],['FAQ','#faq']].forEach(([label,href])=>{const a=document.createElement('a');a.href=href;a.textContent=label;nav.appendChild(a);});}
+})();
+</script>
+
+
+<script id="ae-video-autoplay-sound-controller">
+(function(){
+  const init=()=>{
+    const video=document.getElementById('aeIntroVideo');
+    const soundButton=document.getElementById('aeVideoSoundToggle');
+    const message=document.getElementById('aeVideoLoadMessage');
+    if(!video||!soundButton)return;
+
+    // Start muted immediately on page load. Muted inline autoplay is the
+    // browser-supported path; retry when the page becomes active/visible.
+    video.muted=true;
+    video.defaultMuted=true;
+    video.loop=true;
+    video.playsInline=true;
+    video.setAttribute('muted','');
+    video.setAttribute('autoplay','');
+    video.setAttribute('playsinline','');
+
+    const startMuted=()=>{
+      if(!video.isConnected||document.visibilityState==='hidden')return;
+      video.muted=true;
+      const attempt=video.play();
+      if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});
+    };
+    startMuted();
+    window.addEventListener('pageshow',startMuted);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)startMuted();});
+    video.addEventListener('canplay',()=>{if(message)message.hidden=true;startMuted();});
+    video.addEventListener('error',()=>{if(message)message.hidden=false;});
+    video.addEventListener('playing',()=>{if(message)message.hidden=true;});
+
+    // Retry when the visitor reaches the video section, without stopping
+    // the muted background playback on page load.
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting))startMuted();
+      },{threshold:0.15});
+      observer.observe(video);
+    }
+
+    soundButton.addEventListener('click',async()=>{
+      if(video.muted){
+        try{
+          video.muted=false;
+          video.volume=1;
+          await video.play();
+          soundButton.setAttribute('aria-pressed','true');
+          soundButton.setAttribute('aria-label','Turn video sound off');
+          soundButton.querySelector('.ae-video-sound-icon').textContent='🔊';
+          soundButton.querySelector('.ae-video-sound-label').textContent='Sound off';
+        }catch(error){
+          video.muted=true;
+          soundButton.setAttribute('aria-pressed','false');
+          soundButton.querySelector('.ae-video-sound-icon').textContent='🔇';
+          soundButton.querySelector('.ae-video-sound-label').textContent='Tap for sound';
+        }
+      }else{
+        video.muted=true;
+        soundButton.setAttribute('aria-pressed','false');
+        soundButton.setAttribute('aria-label','Turn video sound on');
+        soundButton.querySelector('.ae-video-sound-icon').textContent='🔇';
+        soundButton.querySelector('.ae-video-sound-label').textContent='Sound on';
+        startMuted();
+      }
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
 </script>
 
